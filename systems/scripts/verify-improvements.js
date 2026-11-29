@@ -31,7 +31,7 @@ try {
   await mkdir('systems/artifacts/improvements', { recursive: true });
   await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
   check(await page.locator('#discord-status, script[src*="discord-status"]').count() === 0, 'Homepage has no Discord status widget or script');
-  check(await page.locator('[data-presence-stat=visits]').count() === 1, 'Homepage keeps total visits');
+  check(await page.locator('[data-presence-stat=visits]').count() === 0, 'Homepage hides total visits');
   check(await page.locator('[data-presence-stat=online], script[src*="cursor/client"], .remote-cursor').count() === 0, 'Presence and shared cursors have been removed');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.mouse.move(100, 100); await page.waitForTimeout(100);

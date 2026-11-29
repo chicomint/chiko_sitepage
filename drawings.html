@@ -7,11 +7,14 @@
   <meta name="color-scheme" content="light">
   <title>drawing board · chicomint</title>
   <link rel="icon" href="media/chiki.ico">
-  <link rel="stylesheet" href="style.css?v=3.9">
+  <link rel="stylesheet" href="style.css?v=3.11">
   <script src="media/sidebar-image.js?v=2" defer></script>
   <script src="media/site-interactions.js?v=2" defer></script>
   <script src="systems/draw/board.js?v=2" defer></script>
   <script src="systems/draw/gallery.js?v=4" defer></script>
+  <link rel="stylesheet" href="https://electric-tenshi.nekoweb.org/vocaring/vocaring.css">
+  <script src="https://electric-tenshi.nekoweb.org/vocaring/vocaring-variables.js" defer></script>
+  <script src="https://electric-tenshi.nekoweb.org/vocaring/vocaring-widget.js" defer></script>
 </head>
 <body class="chiko_site">
 
@@ -20,26 +23,20 @@
       <a class="chiko_title" href="index.html" title="back home &lt;3">Chicomint'site&lt;3</a>
       <span class="tiny_face">(๑・ω・๑)</span>
     </header>
+    <nav class="little_map side_box" aria-label="Main navigation">
+      <a href="index.html" title="back to my little corner">home</a>
+      <a href="blogs.html" title="what i've been up to">blog</a>
+      <a href="project.html" title="things i've made">projects</a>
+      <a href="drawings.html" title="leave a little drawing :3" aria-current="page">drawings</a>
+      <a href="chess.html" title="play a little chess">chess</a>
+      <a href="credits.html" title="artwork, fonts &amp; thank-yous">credits</a>
+      <a href="https://chicomint.atabook.org/" title="leave a hello in my guestbook">guestbook</a>
+    </nav>
     <aside class="left_side" aria-label="Site sidebar">
-      <nav class="little_map side_box" aria-label="Main navigation">
-        <h2>navigation</h2>
-        <a href="index.html" title="back to my little corner">home</a>
-        <a href="blogs.html" title="what i've been up to">blog</a>
-        <a href="project.html" title="things i've made">projects</a>
-        <a href="drawings.html" title="leave a little drawing :3" aria-current="page">drawings</a>
-        <a href="chess.html" title="play a little chess">chess</a>
-        <a href="credits.html" title="artwork, fonts &amp; thank-yous">credits</a>
-        <a href="https://chicomint.atabook.org/" title="leave a hello in my guestbook">guestbook</a>
-      </nav>
-      <section class="side_box visitor_box" aria-labelledby="stats-title">
-        <h2 id="stats-title">site stats</h2>
-
-        <dl class="visitor_count" aria-label="Visitor statistics">
-          <dt>total visits</dt><dd data-presence-stat="visits" title="Includes historical visits">15,423</dd>
-        </dl>
-      </section>
-
-      <section class="side_box visitor_box" aria-labelledby="stats-title">
+      <section class="side_box visitor_box" aria-label="Webrings">
+        <div id="vocaring" class="small" style="max-width: 100%; margin: 0 auto 12px;">
+          <a href="https://electric-tenshi.nekoweb.org/vocaring/home">VOCALOID Webring</a>
+        </div>
         <iframe width="180" height="180" style="border:none" src="https://nvlk.dimden.dev/" name="neolink" title="Neolink"></iframe>
       </section>
 
@@ -75,9 +72,6 @@
         <p id="drawing-gallery-status" role="status">Loading drawings...</p>
         <div id="drawing-gallery" class="drawing-gallery"></div>
     </main>
-    <footer class="bye_bye">
-      <p>© 2022–2026 Chicomint</p>
-    </footer>
   </div>
 </body>
 </html>

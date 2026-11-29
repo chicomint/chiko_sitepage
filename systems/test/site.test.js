@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createSiteServer } from '../server.js';
@@ -14,7 +14,7 @@ async function fixture(t, options = {}) {
   return { ...app, origin: `http://127.0.0.1:${app.server.address().port}` };
 }
 
-test('HTML pages keep visit counts without presence or shared cursors', async t => {
+test('HTML pages omit public visit counts while the server records them', async t => {
   const folder = mkdtempSync(join(tmpdir(), 'chicomint-html-stats-'));
   const csv = join(folder, 'stats.csv');
   writeFileSync(csv, 'day,hits,views,bandwidth\n2026-09-19,25713,15218,1000\n');
@@ -30,15 +30,17 @@ test('HTML pages keep visit counts without presence or shared cursors', async t 
   await get('/style.css');
   await get('/health');
   await get('/', '1.2.3.4', 'HEAD');
-  for (const path of ['/', '/blogs', '/credits', '/drawings', '/project']) {
+  for (const path of ['/', '/blogs', '/credits', '/drawings', '/project', '/chess', '/cat', '/all_blog']) {
     const html = await get(path);
-    assert.match(html, /data-presence-stat="visits"[^>]*>15,219</);
-    assert.doesNotMatch(html, /On-site:|data-presence-stat="online"|cursor\/client\.js|cursor\.css/);
+    assert.doesNotMatch(html, /site stats|total visits|On-site:|data-presence-stat|cursor\/client\.js|cursor\.css/);
   }
-  const otherVisitor = await get('/credits', '5.6.7.8');
-  assert.match(otherVisitor, /data-presence-stat="visits"[^>]*>15,220</);
+  await get('/credits', '5.6.7.8');
   now += 3600000;
-  assert.match(await get('/blogs'), /data-presence-stat="visits"[^>]*>15,221</);
+  await get('/blogs');
+  await app.close();
+  const visits = readFileSync(csv, 'utf8').trim().split('\n').slice(1)
+    .reduce((sum, row) => sum + Number(row.split(',')[2]), 0);
+  assert.equal(visits, 15221);
 });
 
 test('retired presence assets and backend files are not published', async t => {

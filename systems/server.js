@@ -119,14 +119,7 @@ export function createSiteServer({
     res.setHeader('Cache-Control', 'no-cache');
     if (req.method === 'HEAD') { res.end(); return; }
     if (extname(file) === '.html') {
-      const totals = {};
-      const visitTotal = visits.counts().visits;
-      if (visitTotal !== null) totals.visits = visitTotal;
-      let html = readFileSync(file, 'utf8');
-      for (const [name, value] of Object.entries(totals)) {
-        html = html.replace(new RegExp(`(data-presence-stat="${name}"[^>]*>)[^<]*`),
-          (_, opening) => opening + value.toLocaleString('en-US'));
-      }
+      const html = readFileSync(file, 'utf8');
       res.end(cleanHtml(html, path));
       return;
     }
