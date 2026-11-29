@@ -33,7 +33,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
 
 .chiko_box { display: grid; grid-template-columns: 29% minmax(0, 1fr); grid-template-rows: 250px auto auto; width: min(850px, calc(100% - 40px)); margin: 22px auto; border: 1px solid var(--frame-line); background: var(--surface); }
 
-.snowy_banner { grid-column: 1 / -1; grid-row: 1; position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); background: #8598ac url("media/Walpurgisnokaitenn.webp") center 53% / cover no-repeat; }
+.snowy_banner { grid-column: 1 / -1; grid-row: 1; position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); background: #8598ac url("media/hm.jpg") center 53% / cover no-repeat; }
 .snowy_banner::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, var(--surface) 4%, color-mix(in srgb, var(--surface) 97%, transparent) 19%, color-mix(in srgb, var(--surface) 85%, transparent) 31%, color-mix(in srgb, var(--surface) 48%, transparent) 45%, color-mix(in srgb, var(--surface) 12%, transparent) 60%, transparent 74%); pointer-events: none; }
 .snowy_banner::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#26374b99 .6px, transparent .9px), url("media/banner-grain.svg"); background-size: 3px 3px, 128px 128px; mix-blend-mode: soft-light; opacity: .48; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%, #000); mask-image: linear-gradient(90deg, transparent, #000 26%, #000); pointer-events: none; }
 .chiko_title, .chiko_title:visited { position: absolute; z-index: 1; top: 50%; left: clamp(16px, 3vw, 36px); transform: translateY(-50%); font: 400 clamp(24px, 4vw, 48px)/1.25 "DotGothic16", monospace; color: var(--heading-ink); text-decoration: none; }
@@ -64,6 +64,24 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
 .lil_intro h1 { font-size: 32px; letter-spacing: -.7px; margin-bottom: 27px; }
 .lil_intro > p { font-size: 20px; line-height: 1.46; }
 .lil_intro > p + p { margin-top: 14px; }
+#switch-character { padding: 0; border: 0; background: transparent; color: rgb(127, 184, 42); font-weight: bold; }
+#teto-bread { position: relative; z-index: 3; margin-top: 4px; padding: 0; border: 0; background: transparent; cursor: grab; touch-action: none; user-select: none; -webkit-touch-callout: none; }
+#teto-bread img { display: block; pointer-events: none; }
+#teto-bread:active { cursor: grabbing; }
+#miku-balls { position: fixed; inset: 0; z-index: 4; overflow: clip; pointer-events: none; }
+#miku-balls img {
+  position: absolute; width: 56px; height: 56px;
+  left: clamp(0px, var(--x), calc(100% - 56px)); bottom: clamp(0px, var(--height), calc(100% - 56px));
+  pointer-events: auto; touch-action: none; user-select: none; -webkit-touch-callout: none; cursor: grab;
+}
+#miku-balls img:active { cursor: grabbing; }
+#miku-balls img:focus-visible { outline: 2px dashed var(--mint); }
+.hello_there.teto-fed { z-index: 1; overflow: visible; }
+.teto-fed #teto-bread { visibility: hidden; }
+.teto-fed #switch-character { position: relative; z-index: 3; }
+.teto-fed #character-voice { position: relative; z-index: 2; }
+.teto-fed #character-voice img { transform-origin: right 55%; scale: 3.2; rotate: -3deg; }
+.chiko_site:has(.teto-fed) { overflow-x: clip; }
 .miku_corner { padding-top: 22px; }
 .miku_chat { display: flex; align-items: center; min-width: 0; max-width: 610px; margin-left: auto; }
 .miku_says { position: relative; flex: 1; margin: 6px -8px 24px 0; z-index: 1; border: 2px solid var(--bubble-line); background: var(--bubble-bg); padding: 5px 8px; filter: drop-shadow(0 4px 8px var(--bubble-shadow)); }
@@ -71,6 +89,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
 .miku_says::after { margin-top: 2px; border-width: 14px 0 14px 14px; border-left-color: var(--bubble-bg); }
 .miku_says p { font-size: 22px; line-height: 1.25; text-align: center; padding: 9px 0 12px; }
 .witch_miku { display: block; flex: 0 0 48%; text-decoration: none; }
+button.witch_miku { min-width: 0; padding: 0; border: 0; background: transparent; }
 .witch_miku img { display: block; width: 100%; height: 230px; object-fit: contain; object-position: center bottom; }
 
 .button_corner { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -126,6 +145,7 @@ user { display: block; margin: 0 0 12px; font: 13px/1.6 "DotGothic16", monospace
 
 /* Motion follows a hover or a press, and settles straight away. */
 @media (prefers-reduced-motion: no-preference) {
+  .teto-fed #character-voice img { transition: scale 7s ease-in-out, rotate 7s ease-in-out; }
   a { transition: color 120ms ease-out; }
   button { transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 100ms ease-out; }
   .little_map a { transition: color 120ms ease-out, transform 120ms ease-out; }

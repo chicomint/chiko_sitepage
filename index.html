@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="style.css?v=3.9">
   <script src="media/sidebar-image.js?v=2" defer></script>
   <script src="media/site-interactions.js?v=2" defer></script>
+  <script src="media/vendor/matter-js/matter.min.js" defer></script>
+  <script src="media/miku-balls.js" defer></script>
+  <script src="media/miku-voice.js" defer></script>
   <script src="https://electric-tenshi.nekoweb.org/vocaring/vocaring-variables.js" defer></script>
   <script src="https://electric-tenshi.nekoweb.org/vocaring/vocaring-widget.js" defer></script>
 
@@ -32,7 +35,6 @@
         <a href="chess.html" title="play a little chess">chess</a>
         <a href="credits.html" title="artwork, fonts &amp; thank-yous">credits</a>
         <a href="https://chicomint.atabook.org/" title="leave a hello in my guestbook">guestbook</a>
-        <a href="https://matrix.to/#/#chicomint:matrix.org" title="join my Matrix server">join my matrix server</a>
       </nav>
       <section class="side_box visitor_box" aria-labelledby="stats-title">
         <h2 id="stats-title">site stats</h2>
@@ -60,16 +62,19 @@
           <h1 id="welcome-title">Halo</h1>
           <p>Hi there! Welcome to my personal site! There isn't too much going on here, but I have a blog that I share what I'm up to, and a project page with some fun little things I've been working on; I'm super into computer stuff, and I absolutely love playing chess, Oh, and I love Hatsune Miku everrrr!!!! and really, really love chicken!!!! So yeah, that is all about.</p>
 
-          <p><a href="https://github.com/chicomint" title="my code and other little projects" target="_blank" rel="noopener noreferrer" style="color: rgb(127, 184, 42); font-weight: bold; text-decoration: none;">My GitHub!</a></p>
+          <p><button type="button" id="switch-character" aria-controls="character-voice">Show me teto!</button></p>
+          <button type="button" id="teto-bread" hidden aria-label="Give Teto the bread" title="Drag the bread to Teto">
+            <img src="media/event/bread.png" alt="" width="64" height="64" draggable="false">
+          </button>
         </div>
         <div class="miku_corner">
           <div class="miku_chat">
             <div class="miku_says">
-              <p>Hmmm.....whyat?</p>
+              <p>click me!</p>
             </div>
-            <a class="witch_miku" aria-label="Artwork credits" title="HM..................">
-              <img src="media/modoka.png" alt="Hm?" width="500" height="500">
-            </a>
+            <button type="button" class="witch_miku" id="character-voice" aria-label="Play a random Miku voice clip" title="HM..................">
+              <img src="media/miku.gif" alt="Hm?" width="500" height="500">
+            </button>
           </div>
         </div>
       </section>
@@ -92,6 +97,7 @@
           <a href="https://melankorin.net" title="visit melankorin.net"><img src="https://melankorin.net/assets/img/buttons/button-1.gif" alt="melankorin.net site button" width="88" height="31"></a>
           <a href="https://probablysomething.co.uk" title="visit Probably Something"><img src="https://probablysomething.co.uk/assets/buttons/defaultsitebtn.gif" width="88" height="31" alt="Probably Something"></a>
           <a href="https://eyeorb.net/" title="visit eyeorb.net"><img src="https://eyeorb.net/site_button4.png" width="88" height="31" alt="eyeorb.net"></a>
+          <a href="https://adilene.net/" title="visit adilene.net"><img src="https://adilene.net/images/sitebutton.gif" width="88" height="31" alt="adilene.net button"></a>
         </div>
       </section>
     </main>
@@ -99,5 +105,6 @@
       <p>© 2022–2026 Chicomint</p>
     </footer>
   </div>
+  <div id="miku-balls"></div>
 </body>
 </html>
