@@ -8,7 +8,8 @@
   <title>chicomint</title>
   <link rel="icon" href="media/chiki.ico">
   <link rel="stylesheet" href="https://electric-tenshi.nekoweb.org/vocaring/vocaring.css">
-  <link rel="stylesheet" href="style.css?v=3.11">
+  <link rel="stylesheet" href="style.css?v=3.15">
+  <script src="media/new-year-countdown.js" defer></script>
   <script src="media/sidebar-image.js?v=2" defer></script>
   <script src="media/site-interactions.js?v=2" defer></script>
   <script src="media/vendor/matter-js/matter.min.js" defer></script>
@@ -68,12 +69,19 @@
             <button type="button" class="witch_miku" id="character-voice" aria-label="hm" title="HM..................">
               <img src="media/miku.gif" alt="Hm?" width="500" height="500">
             </button>
+            <div class="new-year-countdown" role="timer" aria-label="Countdown to 2027" hidden>
+              <div class="countdown-face">
+                <span class="countdown-days"></span>
+                <span class="countdown-caption">
+                  <strong>until 2027</strong>
+                  <span class="countdown-remainder"></span>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
       <section class="button_corner" aria-label="Around the site and the web">
-
         <div class="tiny_buttons">
           <a href="https://dimden.dev/" title="visit dimden.dev"><img src="https://dimden.dev/images/88x31.gif" width="88" height="31" alt="dimden"></a>
           <a href="https://0oxo0.neocities.org/" title="visit 0oxo0"><img src="https://0oxo0.neocities.org/0oxo0.gif" width="88" height="31" alt="0oxo0"></a>

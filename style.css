@@ -80,7 +80,27 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
 .teto-fed #character-voice img { transform-origin: right 55%; scale: 3.2; rotate: -3deg; }
 .chiko_site:has(.teto-fed) { overflow-x: clip; }
 .miku_corner { padding-top: 22px; }
-.miku_chat { display: flex; align-items: center; min-width: 0; max-width: 610px; margin-left: auto; }
+.miku_chat { position: relative; display: flex; align-items: center; min-width: 0; max-width: 610px; margin-left: auto; }
+.new-year-countdown {
+  position: absolute; bottom: 8px; left: 0;
+  padding: 4px 1.15em 4px 0;
+  font-size: clamp(18px, 3vw, 32px);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.countdown-face {
+  display: flex; align-items: center; gap: .2em; width: max-content;
+  white-space: nowrap; pointer-events: none; transform-origin: left center;
+  transition: transform 240ms ease-out, color 240ms ease-out;
+}
+.countdown-days {
+  font-family: ui-rounded, "Helvetica Neue", "Segoe UI", "Noto Sans", sans-serif;
+  font-weight: 300; line-height: 1; letter-spacing: -.045em;
+}
+.countdown-caption { display: grid; font-size: clamp(10px, 1.1vw, 11px); line-height: 1.15; }
+.new-year-countdown[role="status"] { font-size: clamp(15px, 2.5vw, 26px); }
+@media (hover: hover) {
+  .new-year-countdown:hover .countdown-face { color: #FFB52E; transition-duration: 145ms; }
+}
 .miku_says { position: relative; flex: 1; margin: 6px -8px 24px 0; z-index: 1; border: 2px solid var(--bubble-line); background: var(--bubble-bg); padding: 5px 8px; filter: drop-shadow(0 4px 8px var(--bubble-shadow)); }
 .miku_says::before, .miku_says::after { content: ""; position: absolute; left: 100%; top: 45%; border-style: solid; border-width: 16px 0 16px 16px; border-color: transparent transparent transparent var(--bubble-line); }
 .miku_says::after { margin-top: 2px; border-width: 14px 0 14px 14px; border-left-color: var(--bubble-bg); }
@@ -141,6 +161,9 @@ user { display: block; margin: 0 0 12px; font: 13px/1.6 "DotGothic16", monospace
 
 /* Motion follows a hover or a press, and settles straight away. */
 @media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .new-year-countdown:hover .countdown-face { transform: translateX(1px) scale(1.15); }
+  }
   .teto-fed #character-voice img { transition: scale 7s ease-in-out, rotate 7s ease-in-out; }
   a { transition: color 120ms ease-out; }
   button { transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 100ms ease-out; }
