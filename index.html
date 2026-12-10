@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Chicomint’s personal corner of the internet. Computers, projects, drawings, chess, chicken, and a whole lot of Hatsune Miku.">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script src="media/theme.js"></script>
   <title>chicomint</title>
   <link rel="icon" href="media/chiki.ico">
   <link rel="stylesheet" href="https://electric-tenshi.nekoweb.org/vocaring/vocaring.css">
-  <link rel="stylesheet" href="style.css?v=3.15">
+  <link rel="stylesheet" href="style.css?v=3.21">
   <script src="media/new-year-countdown.js" defer></script>
   <script src="media/sidebar-image.js?v=2" defer></script>
   <script src="media/site-interactions.js?v=2" defer></script>
@@ -18,11 +19,15 @@
   <script src="https://electric-tenshi.nekoweb.org/vocaring/vocaring-variables.js" defer></script>
   <script src="https://electric-tenshi.nekoweb.org/vocaring/vocaring-widget.js" defer></script>
 
+  <link rel="stylesheet" href="media/snow/snow.css">
+  <script src="media/snow/snow.js" defer></script>
+  <link rel="stylesheet" href="media/banner-pin.css">
 </head>
 <body class="chiko_site">
 
   <div class="chiko_box">
     <header class="snowy_banner" aria-label="Site header">
+      <img class="banner_pin" src="media/meowww.png" width="1254" height="1254" alt="">
       <a class="chiko_title" href="index.html" title="back home &lt;3">Chicomint'site&lt;3</a>
       <span class="tiny_face">(๑・ω・๑)</span>
     </header>
@@ -34,9 +39,18 @@
       <a href="chess.html" title="play a little chess">chess</a>
       <a href="credits.html" title="artwork, fonts &amp; thank-yous">credits</a>
       <a href="https://chicomint.atabook.org/" title="leave a hello in my guestbook">guestbook</a>
+      <select class="theme_picker" aria-label="Color theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
     </nav>
     <aside class="left_side" aria-label="Site sidebar">
-      <section class="side_box visitor_box" aria-label="Webrings">
+      <section class="side_box visitor_box" aria-label="Visits and webrings">
+        <dl class="visitor_count">
+          <dt>Total visits</dt>
+          <dd data-presence-stat="visits" title="Includes historical visits">&mdash;</dd>
+        </dl>
         <div id="vocaring" class="small" style="max-width: 100%; margin: 0 auto 12px;">
           <a href="https://electric-tenshi.nekoweb.org/vocaring/home"></a>
         </div>
@@ -64,7 +78,7 @@
         <div class="miku_corner">
           <div class="miku_chat">
             <div class="miku_says">
-              <p>click me!</p>
+              <p>Vanilla Chocola<br>
             </div>
             <button type="button" class="witch_miku" id="character-voice" aria-label="hm" title="HM..................">
               <img src="media/miku.gif" alt="Hm?" width="500" height="500">
@@ -83,6 +97,7 @@
       </section>
       <section class="button_corner" aria-label="Around the site and the web">
         <div class="tiny_buttons">
+          <a href="https://yagoonek.xyz/" title="visit Yagoonek"><img src="media/goon.png" width="88" height="31" alt="Yagoonek banner 1"></a>
           <a href="https://dimden.dev/" title="visit dimden.dev"><img src="https://dimden.dev/images/88x31.gif" width="88" height="31" alt="dimden"></a>
           <a href="https://0oxo0.neocities.org/" title="visit 0oxo0"><img src="https://0oxo0.neocities.org/0oxo0.gif" width="88" height="31" alt="0oxo0"></a>
           <a href="https://luvstarkei.com/" title="visit LuvstarKei"><img src="https://i0.wp.com/luvstarkei.com/wp-content/uploads/2024/11/LuvstarKeiButton-1.png?resize=88%2C31&amp;ssl=1" width="88" height="31" alt="LuvstarKei"></a>

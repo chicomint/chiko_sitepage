@@ -14,7 +14,7 @@ async function fixture(t, options = {}) {
   return { ...app, origin: `http://127.0.0.1:${app.server.address().port}` };
 }
 
-test('HTML pages omit public visit counts while the server records them', async t => {
+test('HTML pages show recorded visit totals without presence or shared cursors', async t => {
   const folder = mkdtempSync(join(tmpdir(), 'chicomint-html-stats-'));
   const csv = join(folder, 'stats.csv');
   writeFileSync(csv, 'day,hits,views,bandwidth\n2026-09-19,25713,15218,1000\n');
@@ -32,11 +32,12 @@ test('HTML pages omit public visit counts while the server records them', async 
   await get('/', '1.2.3.4', 'HEAD');
   for (const path of ['/', '/blogs', '/credits', '/drawings', '/project', '/chess', '/cat', '/all_blog']) {
     const html = await get(path);
-    assert.doesNotMatch(html, /site stats|total visits|On-site:|data-presence-stat|cursor\/client\.js|cursor\.css/);
+    assert.match(html, /data-presence-stat="visits"[^>]*>15,219</);
+    assert.doesNotMatch(html, /On-site:|data-presence-stat="online"|cursor\/client\.js|cursor\.css/);
   }
-  await get('/credits', '5.6.7.8');
+  assert.match(await get('/credits', '5.6.7.8'), /data-presence-stat="visits"[^>]*>15,220</);
   now += 3600000;
-  await get('/blogs');
+  assert.match(await get('/blogs'), /data-presence-stat="visits"[^>]*>15,221</);
   await app.close();
   const visits = readFileSync(csv, 'utf8').trim().split('\n').slice(1)
     .reduce((sum, row) => sum + Number(row.split(',')[2]), 0);

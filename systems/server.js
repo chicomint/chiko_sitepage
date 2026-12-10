@@ -68,6 +68,13 @@ export function createSiteServer({
   statsTrustedProxies = [], statsIpHeader = 'x-forwarded-for', statsOptions = {}, drawingStorage = null } = {}) {
   const clientIp = clientIpResolver({ trustedProxies: statsTrustedProxies, header: statsIpHeader });
   const visits = visitorStats(statsCsvPath, statsOptions);
+  const withVisitTotal = html => {
+    const total = visits.counts().visits;
+    return total === null ? html : html.replace(
+      /(data-presence-stat="visits"[^>]*>)[^<]*/,
+      (_, opening) => opening + total.toLocaleString('en-US')
+    );
+  };
   const files = publicFiles();
   const drawingsRoute = createDrawingsApi({ directory: drawingsDirectory, allowedOrigins, trustedProxies: drawingsTrustedProxies, storage: drawingStorage, ...drawingsOptions });
   const pageName = path => {
@@ -100,7 +107,7 @@ export function createSiteServer({
       if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
       if (path.startsWith('/uploads/')) { await drawingStorage.serveImage(req, res, path.slice('/uploads/'.length)); return; }
       visits.record(clientIp(req), req.method === 'GET');
-      const html = req.method === 'HEAD' ? undefined : drawingsPage(await drawingStorage.list());
+      const html = req.method === 'HEAD' ? undefined : withVisitTotal(drawingsPage(await drawingStorage.list()));
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(html);
       return;
@@ -111,7 +118,7 @@ export function createSiteServer({
       return;
     }
     const file = files.get(pageName(path));
-    if (!file) { res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(layout('Not found', '<h2>Page not found</h2><a href="/">Back home</a>')); return; }
+    if (!file) { res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(withVisitTotal(layout('Not found', '<h2>Page not found</h2><a href="/">Back home</a>'))); return; }
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
     visits.record(clientIp(req), req.method === 'GET' && extname(file) === '.html');
     res.setHeader('Content-Type', TYPES[extname(file)] || 'application/octet-stream');
@@ -120,7 +127,7 @@ export function createSiteServer({
     if (req.method === 'HEAD') { res.end(); return; }
     if (extname(file) === '.html') {
       const html = readFileSync(file, 'utf8');
-      res.end(cleanHtml(html, path));
+      res.end(withVisitTotal(cleanHtml(html, path)));
       return;
     }
     const stream = createReadStream(file);

@@ -1,0 +1,30 @@
+/* Adapted from Snow Fall using CSS & JS by Ethan. See LICENSE.txt. */
+.snow-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 99999;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: 0 0 2px #6a86a8;
+  animation: chiko-snow-fall linear infinite;
+}
+
+.snow-container[hidden] .snowflake {
+  animation-play-state: paused;
+}
+
+@keyframes chiko-snow-fall {
+  0% { opacity: 0; transform: translate(0, 0); }
+  10% { opacity: 0.9; }
+  100% { opacity: 0.4; transform: translate(var(--snow-drift), 100vh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-container { display: none; }
+}

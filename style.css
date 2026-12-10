@@ -1,12 +1,34 @@
 @font-face { font-family: "DotGothic16"; font-style: normal; font-weight: 400; font-display: swap; src: url("media/fonts/dotgothic16-latin.woff2") format("woff2"); }
 :root {
-  color-scheme: only light; --page-bg: #fff; --surface: #fff; --ink: #171b1a; --heading-ink: #080e0c;
-  --muted: #707976; --line: #b9bfbc; --frame-line: #aaa; --mint: #407f78; --link: #3c7d70; --visited: #586d68;
-  --hover: #32847b; --control-bg: #f0f5f3; --control-ink: #234b43; --control-line: #8eaaa3;
-  --control-hover: #dbeae5; --input-line: #aab7b2; --pressed-bg: #d8e8df; --pressed-line: #547869;
-  --bubble-bg: #fff; --bubble-line: #222b27; --bubble-shadow: rgb(0 0 0 / 30%);
-  --journal-line: #d3dad5; --author-ink: #456c60; --drawing-line: #8ca79b;
-  --layer-line: #a0b3a7; font-family: Arial, Helvetica, sans-serif; background: var(--page-bg); color: var(--ink);
+  color-scheme: light dark;
+  --page-bg: light-dark(#fff, #121715);
+  --surface: light-dark(#fff, #1c2421);
+  --ink: light-dark(#171b1a, #e1ebe6);
+  --heading-ink: light-dark(#080e0c, #f2fbf6);
+  --muted: light-dark(#707976, #a7b7b0);
+  --line: light-dark(#b9bfbc, #50635b);
+  --frame-line: light-dark(#aaa, #526760);
+  --mint: light-dark(#407f78, #a0d6c7);
+  --link: light-dark(#3c7d70, #a0d6c7);
+  --visited: light-dark(#586d68, #a8bbb6);
+  --hover: light-dark(#32847b, #bcf0dc);
+  --control-bg: light-dark(#f0f5f3, #293732);
+  --control-ink: light-dark(#234b43, #e0f1e9);
+  --control-line: light-dark(#8eaaa3, #6a8b7e);
+  --control-hover: light-dark(#dbeae5, #374d44);
+  --input-line: light-dark(#aab7b2, #697f75);
+  --pressed-bg: light-dark(#d8e8df, #375247);
+  --pressed-line: light-dark(#547869, #8fbbab);
+  --bubble-bg: var(--surface);
+  --bubble-line: light-dark(#222b27, #77968a);
+  --bubble-shadow: rgb(0 0 0 / 30%);
+  --journal-line: light-dark(#d3dad5, #465951);
+  --author-ink: light-dark(#456c60, #a0cebb);
+  --drawing-line: light-dark(#8ca79b, #729082);
+  --layer-line: light-dark(#a0b3a7, #5a7468);
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page-bg);
+  color: var(--ink);
 }
 
 * { box-sizing: border-box; }
@@ -43,11 +65,25 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
 .left_side { grid-column: 1; grid-row: 3; align-self: stretch; min-width: 0; border-right: 1px solid var(--line); }
 .side_box { border-bottom: 1px solid var(--line); padding: 11px 12px 12px; }
 .side_box h2 { font-size: 20px; margin-bottom: 4px; }
-.little_map { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.little_map { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; position: relative; min-height: 49px; }
+.little_map:has(.theme_picker:not([hidden])) { padding-inline-end: 106px; }
+.theme_picker, .drawing-workspace {
+  --tool-bg: light-dark(#fff, #202020);
+  --tool-ink: light-dark(#222, #ebebeb);
+  --tool-line: light-dark(#bdbdbd, #777);
+  --tool-active: light-dark(#eaeaea, #414141);
+  background: var(--tool-bg);
+  color: var(--tool-ink);
+  border-color: var(--tool-line);
+}
+.theme_picker { position: absolute; inset-inline-end: 12px; inset-block-start: 7px; min-width: 80px; min-height: 36px; padding-inline: 7px; font-size: 14px; }
+.theme_picker:focus-visible { outline: 2px dashed var(--mint); outline-offset: 2px; }
 .little_map a { display: block; width: fit-content; font-size: 18px; line-height: 1.43; }
 .little_map a[aria-current="page"] { color: var(--link); }
 .little_map a[aria-current="page"]::after { content: " ←"; display: inline-block; margin-left: 4px; font-size: 14px; text-decoration: none; }
 .visitor_box { padding-bottom: 9px; }
+.visitor_count { display: flex; justify-content: space-between; gap: 5px; margin: 0 0 9px; }
+.visitor_count dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--mint); }
 .visitor_box iframe { display: block; max-width: 100%; margin: 0 auto; }
 .miku_kitty { padding: 20px 10px 23px; text-align: center; }
 .random_pic { display: block; width: 100%; max-width: 250px; height: 229px; object-fit: contain; margin: 0 auto 10px; }
@@ -132,17 +168,32 @@ user { display: block; margin: 0 0 12px; font: 13px/1.6 "DotGothic16", monospace
 .thing_links { margin-bottom: 20px; }
 .go_back { font-size: 14px; color: var(--muted); }
 
-.drawing-canvas { display: block; width: 100%; max-width: 640px; height: auto; border: 1px solid var(--drawing-line); background: #fff; cursor: crosshair; touch-action: none; }
-.drawing-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin: 12px 0; font-size: 13px; }
-.drawing-tools input[type="color"] { width: 38px; height: 28px; padding: 2px; }
-.drawing-tools input[type="range"] { width: 75px; padding: 0; }
-.drawing-tools button[aria-pressed="true"], .drawing-layer button[aria-pressed="true"] { outline: 1px solid var(--pressed-line); outline-offset: 1px; background: var(--pressed-bg); }
-.drawing-layer-panel { width: 100%; max-width: 640px; font-size: 13px; border: 1px solid var(--layer-line); padding: 7px; }
-.drawing-layer-panel summary { font-weight: bold; cursor: pointer; }
-#drawing-layers { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 7px 0; }
-.drawing-layer, .drawing-layer-actions, .layer-rename { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.drawing-layer button { padding: 2px 6px; }
-.layer-rename input { width: 95px; padding: 2px 4px; }
+.drawing-workspace { width: 100%; max-width: 642px; border: 1px solid var(--tool-line); font-size: 14px; }
+.drawing-canvas { display: block; width: 100%; height: auto; border: 0; background: #fff; cursor: crosshair; touch-action: none; }
+.drawing-tools, .drawing-export, .drawing-layer-panel { border-top: 1px solid var(--tool-line); }
+.drawing-tools, .drawing-export, .drawing-layer-actions, .drawing-tool-group, .drawing-layer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+}
+.drawing-tools { padding: 5px 8px; gap: 5px 12px; }
+.drawing-tool-group { flex-wrap: nowrap; min-width: 0; max-width: 100%; }
+.drawing-workspace button {
+  min-height: 34px; padding: 4px 7px; background: transparent; color: inherit; border: 1px solid transparent;
+}
+.drawing-workspace button:enabled:hover { background: var(--tool-active); }
+.drawing-workspace button[aria-pressed="true"] { background: var(--tool-active); border-color: var(--tool-line); }
+.drawing-workspace input { background: var(--tool-bg); color: inherit; border-color: var(--tool-line); accent-color: light-dark(#4a4a4a, #bcbcbc); }
+.drawing-tools input[type="color"] { width: 34px; height: 32px; padding: 2px; }
+.drawing-tools input[type="range"] { width: clamp(45px, 14vw, 75px); padding: 0; }
+#drawing-size-value { min-width: 2ch; font-variant-numeric: tabular-nums; }
+.drawing-export { justify-content: flex-end; padding: 5px 8px; }
+.drawing-export button { border-color: var(--tool-line); }
+.drawing-layer-panel { padding: 0 8px; }
+.drawing-layer-panel summary { padding: 8px 0; cursor: pointer; }
+#drawing-layers { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 6px; }
+.drawing-layer { max-width: 100%; }
+.drawing-layer button { max-width: 100%; overflow-wrap: anywhere; }
+.drawing-layer-actions { gap: 4px 12px; padding-bottom: 8px; }
+.layer-rename input { width: 108px; min-width: 0; padding: 4px 6px; }
 .drawing-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 12px; }
 .drawing-gallery a { display: block; }
 .drawing-gallery img { display: block; width: 100%; height: auto; object-fit: contain; background: #fff; }
@@ -210,6 +261,8 @@ user { display: block; margin: 0 0 12px; font: 13px/1.6 "DotGothic16", monospace
   .side_box { padding: 10px; }
   .side_box h2 { font-size: 18px; }
   .little_map a { font-size: 16px; }
+  .little_map { min-height: 58px; }
+  .theme_picker { min-height: 44px; }
   .hello_there { padding: 23px 13px 0; }
   .lil_intro h1 { font-size: 26px; margin-bottom: 21px; }
   .lil_intro > p { font-size: 16px; }
@@ -248,8 +301,10 @@ user { display: block; margin: 0 0 12px; font: 13px/1.6 "DotGothic16", monospace
   .tiny_buttons { padding: 14px 12px 12px; gap: 9px 7px; }
   .my_stuff { padding: 25px 16px 32px; }
   .my_stuff > h1 { font-size: 30px; margin-bottom: 22px; }
-  .drawing-tools { gap: 7px; font-size: 12px; }
-  .drawing-tools button { padding: 5px 7px; }
+}
+
+@media (pointer: coarse) {
+  .drawing-workspace button, .drawing-tools input[type="color"] { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

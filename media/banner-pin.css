@@ -1,0 +1,24 @@
+.banner_pin {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: clamp(48px, 10vw, 112px);
+  height: auto;
+  pointer-events: none;
+}
+
+.snowy_banner:has(> .banner_pin) { overflow: visible; }
+.snowy_banner > .banner_pin {
+  /* Place the cursor tip in the artwork at the banner corner. */
+  transform: translate(26.5%, -3.5%) rotate(var(--pin-angle, 0deg));
+  transform-origin: 73.5% 3.5%;
+}
+
+.banner_pin--standalone { top: 6px; right: 8px; }
+.banner_pin--math { width: clamp(36px, 9vw, 72px); }
+
+@media (max-width: 1050px) {
+  .snowy_banner:has(> .banner_pin) { overflow: clip; overflow-clip-margin: 8px; }
+  .snowy_banner > .banner_pin { --pin-angle: 20deg; }
+}

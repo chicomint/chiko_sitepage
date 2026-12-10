@@ -4,21 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="This little corner of the website could not be found.">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
+  <script src="media/theme.js"></script>
   <title>page not found · chicomint</title>
   <link rel="icon" href="media/chiki.ico">
-  <link rel="stylesheet" href="style.css?v=3.11">
+  <link rel="stylesheet" href="style.css?v=3.21">
   <script src="media/sidebar-image.js?v=2" defer></script>
   <script src="media/site-interactions.js?v=2" defer></script>
 
   <link rel="stylesheet" href="https://electric-tenshi.nekoweb.org/vocaring/vocaring.css">
   <script src="https://electric-tenshi.nekoweb.org/vocaring/vocaring-variables.js" defer></script>
   <script src="https://electric-tenshi.nekoweb.org/vocaring/vocaring-widget.js" defer></script>
+  <link rel="stylesheet" href="media/snow/snow.css">
+  <script src="media/snow/snow.js" defer></script>
+  <link rel="stylesheet" href="media/banner-pin.css">
 </head>
 <body class="chiko_site">
 
   <div class="chiko_box">
     <header class="snowy_banner" aria-label="Site header">
+      <img class="banner_pin" src="media/meowww.png" width="1254" height="1254" alt="">
       <a class="chiko_title" href="index.html" title="back home &lt;3">Chicomint'site&lt;3</a>
       <span class="tiny_face">(๑・ω・๑)</span>
     </header>
@@ -30,9 +35,18 @@
       <a href="chess.html" title="play a little chess">chess</a>
       <a href="credits.html" title="artwork, fonts &amp; thank-yous">credits</a>
       <a href="https://chicomint.atabook.org/" title="leave a hello in my guestbook">guestbook</a>
+      <select class="theme_picker" aria-label="Color theme" hidden>
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
     </nav>
     <aside class="left_side" aria-label="Site sidebar">
-      <section class="side_box visitor_box" aria-label="Webrings">
+      <section class="side_box visitor_box" aria-label="Visits and webrings">
+        <dl class="visitor_count">
+          <dt>Total visits</dt>
+          <dd data-presence-stat="visits" title="Includes historical visits">&mdash;</dd>
+        </dl>
         <div id="vocaring" class="small" style="max-width: 100%; margin: 0 auto 12px;">
           <a href="https://electric-tenshi.nekoweb.org/vocaring/home">VOCALOID Webring</a>
         </div>
