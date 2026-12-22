@@ -44,6 +44,7 @@ function publicFiles() {
   for (const entry of readdirSync(ROOT, { withFileTypes: true })) {
     if (entry.isFile() && !entry.name.startsWith('.') && /\.html$/.test(entry.name)) files.set('/' + entry.name, join(ROOT, entry.name));
   }
+  files.set('/miku', join(ROOT, 'miku/index.html'));
   const assets = {
     '/draw/board.js': 'draw/board.js',
     '/draw/gallery.js': 'draw/gallery.js',

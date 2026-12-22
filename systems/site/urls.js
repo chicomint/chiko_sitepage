@@ -1,4 +1,4 @@
-const aliases = { '/index': '/', '/blogs_showcase': '/blogs', '/blogs/archive': '/all_blog', '/not_found': '/404', '/d/index': '/d/', '/math/index': '/math/' };
+const aliases = { '/index': '/', '/blogs_showcase': '/blogs', '/blogs/archive': '/all_blog', '/not_found': '/404', '/d/index': '/d/', '/miku/index': '/miku', '/math/index': '/math/' };
 export function canonicalPath(path) {
   if (path.endsWith('.html')) path = path.slice(0, -5);
   if (/^\/blog\/[a-z0-9-]+$/.test(path)) return '/all_blog';

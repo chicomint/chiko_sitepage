@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hatsune bot commands for Discord, Fluxer and Matrix.">
+  <meta name="color-scheme" content="light dark">
+  <title>Hatsune bot commands</title>
+  <link rel="icon" href="../media/chiki.ico">
+  <script src="../media/theme.js"></script>
+  <link rel="stylesheet" href="../style.css?v=3.21">
+</head>
+<body class="chiko_site">
+  <main class="chiko_box home_stuff my_stuff">
+    <h1 class="thing_name" id="commands"><img src="../media/miku.gif" alt="" width="36" height="36">Hatsune bot commands</h1>
+    <div class="platforms little_map" role="group" aria-label="Invite Hatsune bot">
+      <strong>Invite to</strong>
+      <a class="button platform-button discord" href="https://discord.com/discovery/applications/1098589465053765632">Discord</a>
+      <a class="button platform-button fluxer" href="https://fluxer.com/oauth2/authorize?client_id=1583020302474948609&amp;scope=bot&amp;permissions=2048">Fluxer</a>
+      <a class="button platform-button matrix" id="matrix-invite" href="https://matrix.to/#/@hatsune_bot:matrix.org">Matrix</a>
+    </div>
+    <table class="thing_links">
+      <thead><tr><th class="side_box" scope="col">Command</th><th class="side_box" scope="col">Description</th></tr></thead>
+      <tbody>
+        <tr><td class="side_box"><code>.help</code><br><code>/help</code></td><td class="side_box">Shows available commands.</td></tr>
+        <tr><td class="side_box"><code>.ping</code></td><td class="side_box">Checks whether the bot is responding.</td></tr>
+        <tr><td class="side_box"><code>.status</code><br><code>/status</code></td><td class="side_box">Shows uptime, server count, memory usage and latency.</td></tr>
+        <tr><td class="side_box"><code>.fortune</code><br><code>/fortune</code></td><td class="side_box">Gives you a random fortune.</td></tr>
+        <tr><td class="side_box"><code>.time 5m</code><br><code>/time</code></td><td class="side_box">Starts a timer. On Discord, the bot mentions you when it finishes.</td></tr>
+        <tr><td class="side_box"><code>.cal sqrt(144)</code><br><code>/cal</code></td><td class="side_box">Safely evaluates a mathematical expression.</td></tr>
+      </tbody>
+    </table>
+    <h3>Timer examples</h3>
+    <p><code>.time 30s</code> · <code>.time 5m</code> · <code>.time 2h</code></p>
+    <h3>Calculator examples</h3>
+    <p><code>.cal 1+1</code> · <code>.cal sqrt(144)</code> · <code>.cal (10+5)*2</code> · <code>.cal 2^10</code></p>
+    <hr>
+    <h2 id="osu">osu! commands</h2>
+    <table class="thing_links">
+      <thead><tr><th class="side_box" scope="col">Command</th><th class="side_box" scope="col">Description</th></tr></thead>
+      <tbody>
+        <tr><td class="side_box"><code>.osu add peppy</code><br><code>/osu add</code></td><td class="side_box">Saves your osu! username.</td></tr>
+        <tr><td class="side_box"><code>.osu</code><br><code>/osu recent</code></td><td class="side_box">Shows your linked account’s latest play.</td></tr>
+        <tr><td class="side_box"><code>.osu recent peppy</code><br><code>/osu recent</code></td><td class="side_box">Shows another player’s latest play when you specify a username.</td></tr>
+        <tr><td class="side_box"><code>.r peppy</code></td><td class="side_box">Is shorthand for <code>.osu recent peppy</code>.</td></tr>
+        <tr><td class="side_box"><code>.osu_map freedom dive</code><br><code>/osu_map</code></td><td class="side_box">Searches for a beatmap.</td></tr>
+        <tr><td class="side_box"><code>.osu_map -r</code><br><code>/osu_map random:true</code></td><td class="side_box">Finds a random beatmap.</td></tr>
+      </tbody>
+    </table>
+    <h3>Beatmap filters</h3>
+    <p>Try <code>.osu_map freedom dive ar=9 cs=4</code> to filter by Approach Rate and Circle Size.</p>
+    <table class="thing_links">
+      <thead><tr><th class="side_box" scope="col">Option</th><th class="side_box" scope="col">Description</th></tr></thead>
+      <tbody>
+        <tr><td class="side_box"><code>ar</code></td><td class="side_box">Approach Rate</td></tr>
+        <tr><td class="side_box"><code>hp</code></td><td class="side_box">HP Drain</td></tr>
+        <tr><td class="side_box"><code>cs</code></td><td class="side_box">Circle Size</td></tr>
+        <tr><td class="side_box"><code>acc</code></td><td class="side_box">Target accuracy</td></tr>
+        <tr><td class="side_box"><code>time_min</code></td><td class="side_box">Minimum length in seconds</td></tr>
+        <tr><td class="side_box"><code>time_max</code></td><td class="side_box">Maximum length in seconds</td></tr>
+        <tr><td class="side_box"><code>stars_min</code></td><td class="side_box">Minimum star difficulty</td></tr>
+        <tr><td class="side_box"><code>stars_max</code></td><td class="side_box">Maximum star difficulty</td></tr>
+        <tr><td class="side_box"><code>mode</code></td><td class="side_box">Standard, Taiko, Catch or Mania</td></tr>
+      </tbody>
+    </table>
+    <h2 id="lastletter">Last Letter</h2>
+    <p>English word-chain game.</p>
+    <table class="thing_links">
+      <thead><tr><th class="side_box" scope="col">Command</th><th class="side_box" scope="col">Description</th></tr></thead>
+      <tbody>
+        <tr><td class="side_box"><code>.lastletter start</code></td><td class="side_box">Starts a game.</td></tr>
+        <tr><td class="side_box"><code>.lastletter stop</code></td><td class="side_box">Ends the game.<code>ok</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="countdown">New Year countdown</h2>
+    <table class="thing_links">
+      <thead><tr><th class="side_box" scope="col">Command</th><th class="side_box" scope="col">Description</th></tr></thead>
+      <tbody>
+        <tr><td class="side_box"><code>.setcountdown UTC+7</code></td><td class="side_box">Enables daily New Year countdown messages.</td></tr>
+        <tr><td class="side_box"><code>.setcountdown cancel</code></td><td class="side_box">Disables the countdown.</td></tr>
+        <tr><td class="side_box"><code>.set countdown GMT+7</code></td><td class="side_box">Configures the countdown on Discord.</td></tr>
+        <tr><td class="side_box"><code>.set countdown cancel</code></td><td class="side_box">Disables the Discord countdown.</td></tr>
+        <tr><td class="side_box"><code>/set countdown</code></td><td class="side_box">Configures the countdown through Discord options.</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
