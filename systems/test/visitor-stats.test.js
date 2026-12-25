@@ -70,11 +70,12 @@ test('deploying fixed buckets migrates persisted rolling expirations without res
   } finally { await stats.close(); rmSync(folder, { recursive: true }); }
 });
 
-test('a visit just before the clock hour counts again in the next hourly bucket', async () => {
+test('the same IP counts again only one hour after its own last counted visit', async () => {
   const folder = mkdtempSync(join(tmpdir(), 'visit-bucket-'));
   const csv = join(folder, 'stats.csv');
   writeFileSync(csv, 'day,hits,views,bandwidth\n');
-  let now = Date.UTC(2026, 8, 21, 10, 59, 59);
+  const first = Date.UTC(2026, 8, 21, 10, 59, 59);
+  let now = first;
   let stats = visitorStats(csv, { now: () => now });
   try {
     assert.equal(stats.record('ip-a', true), true);
@@ -82,11 +83,15 @@ test('a visit just before the clock hour counts again in the next hourly bucket'
     await stats.close();
     stats = visitorStats(csv, { now: () => now });
     assert.equal(stats.record('ip-a', true), false);
-    now += 1000;
+    now = first + 1000;
+    assert.equal(stats.record('ip-a', true), false);
+    now = first + VISIT_WINDOW - 1;
+    assert.equal(stats.record('ip-a', true), false);
+    now = first + VISIT_WINDOW;
     assert.equal(stats.record('ip-a', true), true);
     assert.equal(stats.record('ip-a', false), false);
     assert.equal(stats.record('ip-b', true), true);
-    assert.deepEqual(stats.counts(), { visits: 3, hits: 6 });
+    assert.deepEqual(stats.counts(), { visits: 3, hits: 8 });
   } finally { await stats.close(); rmSync(folder, { recursive: true }); }
 });
 

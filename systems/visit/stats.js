@@ -3,6 +3,7 @@ import { writeFile, rename } from 'node:fs/promises';
 import { createHmac, randomBytes } from 'node:crypto';
 
 export const VISIT_WINDOW = 60 * 60 * 1000;
+const STATE_VERSION = 2;
 const dayOf = time => new Date(time + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
 
 export function visitorStats(filename, { now = Date.now, maxSessions = 100000 } = {}) {
@@ -20,23 +21,36 @@ export function visitorStats(filename, { now = Date.now, maxSessions = 100000 } 
   const sessionsPath = `${filename}.sessions.json`;
   let secret = randomBytes(32).toString('hex');
   const sessions = new Map();
+  let discardedSessions = false;
   if (existsSync(sessionsPath)) {
     const saved = JSON.parse(readFileSync(sessionsPath, 'utf8'));
     if (!/^[a-f0-9]{64}$/.test(saved.secret) || !Array.isArray(saved.sessions)) throw new Error('Invalid visit sessions');
+    if (saved.version !== undefined && saved.version !== STATE_VERSION) throw new Error('Unsupported visit sessions version');
+    const legacy = saved.version === undefined;
     secret = saved.secret;
-    for (let [key, expires] of saved.sessions.sort((a, b) => a[1] - b[1])) {
-      if (!/^[a-f0-9]{64}$/.test(key) || !Number.isSafeInteger(expires)) throw new Error('Invalid visit session');
-      expires = Math.floor(expires / VISIT_WINDOW) * VISIT_WINDOW;
-      if (expires > now() && sessions.size < maxSessions) sessions.set(key, expires);
+    for (const [key, value] of [...saved.sessions].sort((a, b) => a[1] - b[1])) {
+      if (!/^[a-f0-9]{64}$/.test(key) || !Number.isSafeInteger(value) || value < 0) throw new Error('Invalid visit session');
+      let last;
+      if (legacy) {
+        // Legacy files stored fixed hourly expiration boundaries rather than last-visit timestamps.
+        const expires = Math.floor(value / VISIT_WINDOW) * VISIT_WINDOW;
+        if (expires <= now()) { discardedSessions = true; continue; }
+        last = expires - VISIT_WINDOW;
+      } else {
+        last = value;
+        if (last + VISIT_WINDOW <= now()) { discardedSessions = true; continue; }
+      }
+      if (sessions.size < maxSessions) sessions.set(key, last);
+      else discardedSessions = true;
     }
   }
-  let visits = 0, hits = 0, dirty = false;
+  let visits = 0, hits = 0, dirty = discardedSessions;
   for (const row of rows.values()) { hits += row[0]; visits += row[1]; }
   if (![hits, visits].every(Number.isSafeInteger)) throw new Error('Invalid stats totals');
   function expire(time) {
-    // Insertion order follows fixed expiry order; repeats never move the deadline.
-    for (const [key, expires] of sessions) {
-      if (expires > time) break;
+    // Insertion order follows last-visit timestamp order; repeats never move the deadline.
+    for (const [key, last] of sessions) {
+      if (last + VISIT_WINDOW > time) break;
       sessions.delete(key);
       dirty = true;
     }
@@ -53,7 +67,7 @@ export function visitorStats(filename, { now = Date.now, maxSessions = 100000 } 
       if (!dirty) return;
       const csv = header + '\n' + [...rows].sort(([a], [b]) => a.localeCompare(b))
         .map(([day, row]) => `${day},${row.join(',')}`).join('\n') + '\n';
-      const state = JSON.stringify({ secret, sessions: [...sessions] });
+      const state = JSON.stringify({ secret, version: STATE_VERSION, sessions: [...sessions] });
       dirty = false;
       try {
         await atomic(filename, csv);
@@ -78,7 +92,7 @@ export function visitorStats(filename, { now = Date.now, maxSessions = 100000 } 
       if (sessions.has(key)) return false;
       // Do not evict live windows: doing so would recount returning visitors.
       if (sessions.size >= maxSessions) return false;
-      sessions.set(key, (Math.floor(time / VISIT_WINDOW) + 1) * VISIT_WINDOW);
+      sessions.set(key, time);
       row[1]++; visits++;
       return true;
     },
